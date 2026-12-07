@@ -1,65 +1,68 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <title>Hosting CSS/JS Rewrite Test</title>
-  <link rel="stylesheet" href="./assets/app.css">
-</head>
-<body>
-  <header>
-    <h1>お知らせ一覧</h1>
-    <p id="static-intro">こちらは初期表示のテキストです。</p>
-  </header>
+/* お知らせ一覧スタイルシート - このコメントは翻訳されないこと */
+/* External CSS sample - do not translate CSS code */
 
-  <main>
-    <div id="dynamic-box"></div>
-    <button id="btn-add-item" type="button">項目を追加</button>
-  </main>
+body {
+  font-family: Arial, sans-serif;
+  max-width: 820px;
+  margin: 24px auto;
+  padding: 0 16px;
+  line-height: 1.6;
+  color: #222;
+}
 
-  <script src="./assets/widget.js"></script>
-  <script>
-    (function () {
-      function renderDynamicContent() {
-        const box = document.getElementById("dynamic-box");
-        if (!box) return;
+.dynamic-notice {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+  background-color: #fafafa;
+}
 
-        const notice = document.createElement("div");
-        notice.className = "dynamic-notice";
-        notice.id = "dynamic-notice-1";
+.notice-header {
+  margin-bottom: 12px;
+}
 
-        const badge = document.createElement("span");
-        badge.className = "badge";
-        badge.textContent = "新着情報";
+.badge {
+  display: inline-block;
+  background: #005fcc;
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
 
-        const desc = document.createElement("p");
-        desc.className = "desc";
-        desc.textContent = "動的なスクリプトによって追加された案内メッセージです。";
+.desc {
+  margin: 8px 0 12px;
+}
 
-        notice.appendChild(badge);
-        notice.appendChild(desc);
+/* Khung ảnh riêng biệt, hiển thị trọn vẹn và giữ URL gốc để Hosting rewrite */
+.notice-media {
+  margin-top: 8px;
+}
 
-        box.innerHTML = "";
-        box.appendChild(notice);
-      }
+.notice-bg-preview {
+  width: 100%;
+  max-width: 480px;
+  height: 260px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background-image: url("https://lanlt6782.github.io/my-website/images/about.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: #fff;
+}
 
-      document.addEventListener("DOMContentLoaded", function () {
-        renderDynamicContent();
+.extra-item {
+  margin: 8px 0;
+  padding: 8px 12px;
+  background: #f0f4f8;
+  border-radius: 4px;
+  font-size: 14px;
+}
 
-        const btn = document.getElementById("btn-add-item");
-        let count = 1;
-        if (btn) {
-          btn.addEventListener("click", function () {
-            const box = document.getElementById("dynamic-box");
-            if (!box) return;
-            count += 1;
-            const extra = document.createElement("p");
-            extra.className = "extra-item";
-            extra.textContent = "追加項目 #" + count + "：クリックで更新されたDOM";
-            box.appendChild(extra);
-          });
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+button {
+  margin-top: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
