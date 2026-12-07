@@ -1,274 +1,37 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Test Case: Shift_JIS Translation Check</title>
-  <script src="https://cdn.jsdelivr.net/npm/encoding-japanese@2.2.0/encoding.min.js"></script>
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      max-width: 980px;
-      margin: 24px auto;
-      padding: 0 16px;
-      background: #f4f6f9;
-      color: #1f2937;
-      line-height: 1.5;
-    }
-    .card {
-      background: #fff;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    h2 {
-      margin: 0 0 12px;
-      font-size: 1.05rem;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-    }
-    label.field {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    input[type="text"], select {
-      width: 100%;
-      padding: 7px 9px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      box-sizing: border-box;
-    }
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-      font-size: 0.9rem;
-    }
-    .url-box {
-      margin-top: 10px;
-      padding: 10px;
-      background: #f8fafc;
-      border: 1px dashed #94a3b8;
-      border-radius: 6px;
-      font-family: ui-monospace, monospace;
-      word-break: break-all;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 0.9rem;
-    }
-    th, td {
-      border: 1px solid #cbd5e1;
-      padding: 8px;
-      text-align: left;
-    }
-    th { background: #f1f5f9; }
-    .ok { color: #065f46; font-weight: 700; }
-    .err { color: #991b1b; font-weight: 700; }
-    .preview {
-      border: 1px solid #e2e8f0;
-      background: #fafafa;
-      padding: 12px;
-      border-radius: 6px;
-      margin-top: 8px;
-    }
-    button {
-      padding: 8px 14px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      cursor: pointer;
-      font-weight: 600;
-      margin-top: 10px;
-    }
-    button.primary {
-      background: #2563eb;
-      color: #fff;
-      border-color: #2563eb;
-    }
-  </style>
+  <meta charset="Shift_JIS">
+  <title>テストページ｜Shift_JIS文字化け確認</title>
 </head>
 <body>
-  <!-- Điều kiện trước -->
-  <div class="card">
-    <h2>1. Điều kiện trước (Preconditions)</h2>
-    <label class="check-row">
-      <input type="checkbox" class="pre-req" checked />
-      <span>「海外検索エンジン対応設定」機能が有効であること</span>
-    </label>
-    <label class="check-row">
-      <input type="checkbox" class="pre-req" checked />
-      <span>サイト <strong id="preSiteId">site_001</strong> が正常に動作していること</span>
-    </label>
-    <label class="check-row">
-      <input type="checkbox" class="pre-req" checked />
-      <span>元HTMLページの文字コードとして Shift_JIS がDashboardに登録されていること</span>
-    </label>
-    <div id="preStatus" class="ok">Đủ điều kiện trước</div>
-  </div>
+  <header>
+    <h1>株式会社サンプル（㈱）お知らせ</h1>
+    <p>対象期間：2026年4月1日～2026年12月31日―年末年始を除く</p>
+  </header>
 
-  <!-- Thông tin URL & chọn file Shift_JIS thật -->
-  <div class="card">
-    <h2>2. Hosting URL & Nạp file HTML Shift_JIS thật</h2>
-    <div class="grid">
-      <div>
-        <label class="field" for="lang">lang</label>
-        <select id="lang">
-          <option value="en" selected>en</option>
-          <option value="vi">vi</option>
-          <option value="zh-CN">zh-CN</option>
-          <option value="ko">ko</option>
-        </select>
-      </div>
-      <div>
-        <label class="field" for="siteId">site_id</label>
-        <input type="text" id="siteId" value="site_001" />
-      </div>
-      <div>
-        <label class="field" for="domain">hosting_domain</label>
-        <input type="text" id="domain" value="example.com" />
-      </div>
-      <div>
-        <label class="field" for="path">path</label>
-        <input type="text" id="path" value="test/sjis.html" />
-      </div>
-    </div>
+  <main>
+    <section>
+      <h2>① 重要なお知らせ</h2>
+      <p>システムのメンテナンスを実施いたします。ご不便をおかけしますが、ご理解とご協力をお願いいたします。</p>
+      <ul>
+        <li>メンテナンス時間：午前2時00分～午前5時00分</li>
+        <li>対象サービス：海外検索エンジン対応・多言語表示機能</li>
+        <li>お問い合わせ窓口：サポートセンターまでご連絡ください。</li>
+      </ul>
+    </section>
 
-    <div class="url-box" id="urlPreview"></div>
-    <a id="openRealUrl" href="#" target="_blank" rel="noopener noreferrer">
-      <button type="button">Mở Hosting URL (bước 1 của test case)</button>
-    </a>
+    <section>
+      <h2>② よくあるご質問</h2>
+      <dl>
+        <dt>Q. 文字化けは発生しますか？</dt>
+        <dd>A. Shift_JISから内部処理（iconv-lite / encoding-japanese）を経て正しく変換・翻訳されれば、文字化けは発生しません。</dd>
+      </dl>
+    </section>
+  </main>
 
-    <div style="margin-top: 14px;">
-      <label class="field" for="sjisFile">Chọn file .html đã lưu bằng Shift_JIS (để kiểm tra byte & giải mã)</label>
-      <input type="file" id="sjisFile" accept=".html,.htm" />
-      <div id="decodeStatus" style="margin-top: 8px;">Chưa chọn file Shift_JIS.</div>
-    </div>
-  </div>
-
-  <!-- Xem trước nội dung đã giải mã -->
-  <div class="card">
-    <h2>3. Nội dung sau khi giải mã Shift_JIS → Unicode</h2>
-    <div id="decodedBox" class="preview">Chưa có dữ liệu.</div>
-    <button type="button" class="primary" id="runPhraseCheck">Kiểm tra các câu / cụm từ</button>
-  </div>
-
-  <!-- Bảng kiểm tra từng câu/cụm từ -->
-  <div class="card">
-    <h2>4. Kiểm tra từngフレーズ / text trên trang (bước 2 & kết quả mong đợi)</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Text gốc</th>
-          <th>Bản dịch mô phỏng</th>
-          <th>Lỗi ký tự (U+FFFD)</th>
-          <th>Pass / Fail</th>
-        </tr>
-      </thead>
-      <tbody id="phraseBody">
-        <tr><td colspan="4">Chọn file Shift_JIS và bấm "Kiểm tra các câu / cụm từ".</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <script>
-    const SAMPLE_DICT = {
-      en: {
-        "こんにちは、世界": "Hello, world",
-        "これはShift_JISのテストページです。": "This is a Shift_JIS test page.",
-        "文字化けせずに表示されていれば成功です。": "If displayed without garbled text, it succeeds."
-      },
-      vi: {
-        "こんにちは、世界": "Xin chào thế giới",
-        "これはShift_JISのテストページです。": "Đây là trang test Shift_JIS.",
-        "文字化けせずに表示されていれば成功です。": "Nếu hiển thị không lỗi chữ là đạt."
-      }
-    };
-
-    let currentDecodedHtml = "";
-
-    function refreshMeta() {
-      const lang = document.getElementById("lang").value;
-      const siteId = document.getElementById("siteId").value.trim() || "site_001";
-      const domain = document.getElementById("domain").value.trim() || "example.com";
-      const path = document.getElementById("path").value.trim().replace(/^\/+/, "") || "index.html";
-
-      const url = `https://${lang}-${siteId}.${domain}/${path}`;
-      document.getElementById("preSiteId").textContent = siteId;
-      document.getElementById("urlPreview").textContent = url;
-      document.getElementById("openRealUrl").href = url;
-
-      const allPreOk = Array.from(document.querySelectorAll(".pre-req")).every((c) => c.checked);
-      const preStatus = document.getElementById("preStatus");
-      preStatus.textContent = allPreOk ? "Đủ điều kiện trước" : "Chưa tick đủ điều kiện trước";
-      preStatus.className = allPreOk ? "ok" : "err";
-    }
-
-    document.querySelectorAll("#lang, #siteId, #domain, #path, .pre-req").forEach((el) => {
-      el.addEventListener("input", refreshMeta);
-      el.addEventListener("change", refreshMeta);
-    });
-
-    document.getElementById("sjisFile").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = () => {
-        const bytes = new Uint8Array(reader.result);
-        const detected = Encoding.detect(bytes) || "UNKNOWN";
-        const unicodeCodes = Encoding.convert(bytes, { to: "UNICODE", from: "SJIS" });
-        currentDecodedHtml = Encoding.codeToString(unicodeCodes);
-
-        const broken = /\uFFFD/.test(currentDecodedHtml);
-        const statusEl = document.getElementById("decodeStatus");
-        statusEl.textContent = `File: ${file.name} | Detect: ${detected} | Lỗi ký tự: ${broken ? "CÓ" : "KHÔNG"}`;
-        statusEl.className = broken ? "err" : "ok";
-
-        document.getElementById("decodedBox").innerHTML = currentDecodedHtml;
-        renderPhrases();
-      };
-      reader.readAsArrayBuffer(file);
-    });
-
-    function renderPhrases() {
-      if (!currentDecodedHtml) return;
-      const lang = document.getElementById("lang").value;
-      const doc = new DOMParser().parseFromString(currentDecodedHtml, "text/html");
-      const walker = document.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
-      const tbody = document.getElementById("phraseBody");
-      tbody.innerHTML = "";
-
-      let node;
-      while ((node = walker.nextNode())) {
-        const text = node.nodeValue.replace(/\s+/g, " ").trim();
-        if (!text) continue;
-
-        const translated = (SAMPLE_DICT[lang] && SAMPLE_DICT[lang][text]) || `[${lang}] ${text}`;
-        const hasErr = /\uFFFD/.test(text) || /\uFFFD/.test(translated);
-
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${text}</td>
-          <td>${translated}</td>
-          <td class="${hasErr ? "err" : "ok"}">${hasErr ? "Lỗi" : "Không"}</td>
-          <td><input type="checkbox" ${hasErr ? "" : "checked"} /></td>
-        `;
-        tbody.appendChild(tr);
-      }
-    }
-
-    document.getElementById("runPhraseCheck").addEventListener("click", renderPhrases);
-    refreshMeta();
-  </script>
+  <footer>
+    <small>© 2026 サンプル株式会社 All Rights Reserved.</small>
+  </footer>
 </body>
 </html>
