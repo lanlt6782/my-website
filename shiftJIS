@@ -1,0 +1,26 @@
+from pathlib import Path
+
+
+def create_shift_jis_sample(output_path: str = "sample_sjis.html") -> None:
+  html_content = """<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS">
+  <title>Shift_JIS テストページ</title>
+</head>
+<body>
+  <h1>こんにちは、Shift_JIS！</h1>
+  <p>日本語テスト：東京・大阪・京都</p>
+  <p>半角カタカナテスト：ｶﾀｶﾅ ﾃｽﾄ</p>
+  <p>拡張文字テスト：㈱ ① Ⅱ</p>
+</body>
+</html>
+"""
+  # Encode trực tiếp sang cp932 để ghi byte thô chuẩn Shift_JIS / Windows-31J
+  raw_bytes = html_content.encode("cp932")
+  Path(output_path).write_bytes(raw_bytes)
+  print(f"Đã tạo {output_path} ({len(raw_bytes)} bytes, encoding: cp932/Shift_JIS)")
+
+
+if __name__ == "__main__":
+  create_shift_jis_sample()
