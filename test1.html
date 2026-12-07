@@ -1,132 +1,65 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script src="https://sandbox-d.ea-shutto-translation.net/trans.js?id=86715"></script>
   <meta charset="UTF-8">
-  <title>自動翻訳設定デモ</title>
-
-<style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f4f6f8;
-  margin: 0;
-  padding: 40px;
-}
-
-.container {
-  max-width: 700px;
-  margin: auto;
-  background: #fff;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-}
-
-h1 {
-  margin-top: 0;
-}
-
-.demo-img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
-  margin: 15px 0;
-  display: block;
-}
-
-.box {
-  margin: 20px 0;
-  padding: 20px;
-  background: #fafafa;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-}
-
-.sample {
-  font-size: 22px;
-  margin: 12px 0;
-}
-
-button {
-  padding: 12px 24px;
-  font-size: 16px;
-  border: none;
-  border-radius: 8px;
-  background: #0078ff;
-  color: white;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #005fcc;
-}
-</style>
+  <title>Hosting CSS/JS Rewrite Test</title>
+  <link rel="stylesheet" href="./assets/app.css">
 </head>
-
 <body>
+  <header>
+    <h1>お知らせ一覧</h1>
+    <p id="static-intro">こちらは初期表示のテキストです。</p>
+  </header>
 
-<div class="container">
+  <main>
+    <div id="dynamic-box"></div>
+    <button id="btn-add-item" type="button">項目を追加</button>
+  </main>
 
-<h1>自動翻訳設定</h1>
-  
-<h1>自動翻訳設定1</h1>
-  
-<h1>自動翻訳設定2</h1>
-<h1>自動翻訳設定3</h1>
-<h1>自動翻訳設定4</h1>
+  <script src="./assets/widget.js"></script>
+  <script>
+    (function () {
+      function renderDynamicContent() {
+        const box = document.getElementById("dynamic-box");
+        if (!box) return;
 
-<!-- Thẻ hình ảnh được thêm ở đây -->
-<img src="https://raw.githubusercontent.com/lanlt6782/my-website/main/images/about.png" alt="About Image" class="demo-img">
+        const notice = document.createElement("div");
+        notice.className = "dynamic-notice";
+        notice.id = "dynamic-notice-1";
 
-<p>
-約5.1g。この設定では、数字と記号のみで構成されたテキストを
-自動翻訳に含めるかどうかを選択できます。<br>
-たとえば、元サイトにサービス名やスケジュールなどの英語のみの単語、
-または数字のみのテキストが含まれている場合、<br>
-除外設定時には元のテキストがそのまま表示されます。
-</p>
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = "新着情報";
 
-<label>
-  <input type="checkbox" id="toggle">
-  数字・記号のみのテキストを翻訳対象に含める
-</label>
+        const desc = document.createElement("p");
+        desc.className = "desc";
+        desc.textContent = "動的なスクリプトによって追加された案内メッセージです。";
 
-<div class="box">
-  <div class="sample" data-type="number">1234567890</div>
-  <div class="sample" data-type="symbol">12/13/2026 10:30</div>
-  <div class="sample" data-type="text">サービスカレンダー</div>
-  <div class="sample" data-type="jp">予約受付中</div>
-   <div class="sample" data-type="number">9/24 100%</div>
-     <div class="sample" data-type="text">Version 1.0!</div>
-  <div class="sample" data-type="text">約5.1g</div>
-</div>
+        notice.appendChild(badge);
+        notice.appendChild(desc);
 
-<button onclick="translate()">翻訳実行</button>
+        box.innerHTML = "";
+        box.appendChild(notice);
+      }
 
-</div>
+      document.addEventListener("DOMContentLoaded", function () {
+        renderDynamicContent();
 
-<script>
-function isNumericOrSymbol(text) {
-  return /^[0-9\s\/:.\-]+$/.test(text);
-}
-
-function translate() {
-  const includeNumeric = document.getElementById("toggle").checked;
-  const items = document.querySelectorAll(".sample");
-
-  items.forEach(el => {
-    const original = el.textContent;
-
-    if (!includeNumeric && isNumericOrSymbol(original)) {
-      // 元のまま表示
-      el.textContent = original;
-    } else {
-      // 翻訳シミュレーション
-      el.textContent = "[翻訳済み] " + original;
-    }
-  });
-}
-</script>
-
+        const btn = document.getElementById("btn-add-item");
+        let count = 1;
+        if (btn) {
+          btn.addEventListener("click", function () {
+            const box = document.getElementById("dynamic-box");
+            if (!box) return;
+            count += 1;
+            const extra = document.createElement("p");
+            extra.className = "extra-item";
+            extra.textContent = "追加項目 #" + count + "：クリックで更新されたDOM";
+            box.appendChild(extra);
+          });
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
