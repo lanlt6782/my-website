@@ -5,31 +5,84 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hosting CSS/JS Rewrite Test</title>
   <link rel="stylesheet" href="./assets/app.css">
+  <style>
+    .page-wrapper {
+      max-width: 760px;
+      margin: 24px auto;
+      padding: 0 16px;
+      font-family: Arial, sans-serif;
+    }
+
+    .media-center {
+      display: flex;
+      justify-content: center;
+      margin: 16px 0 24px;
+    }
+
+    .media-center .notice-bg-preview {
+      width: 240px;
+      height: 150px;
+      max-width: 100%;
+    }
+
+    .jp-samples {
+      margin-top: 16px;
+      padding: 14px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+
+    .jp-samples p {
+      margin: 6px 0;
+      font-size: 16px;
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <h1>お知らせ一覧</h1>
-    <p id="static-intro">こちらは初期表示のテキストです。</p>
-  </header>
+  <div class="page-wrapper">
+    <!-- Ảnh nhỏ gọn ở chính giữa phía trên -->
+    <section class="media-center" aria-label="画像エリア">
+      <div id="centered-image-box"></div>
+    </section>
 
-  <main>
-    <div id="dynamic-box"></div>
-    <button id="btn-add-item" type="button">項目を追加</button>
-  </main>
+    <!-- Toàn bộ text tiếng Nhật nằm phía dưới -->
+    <main>
+      <header>
+        <h1>お知らせ一覧</h1>
+        <p id="static-intro">こちらは初期表示のテキストです。</p>
+      </header>
+
+      <div id="dynamic-box"></div>
+      <button id="btn-add-item" type="button">項目を追加</button>
+
+      <section class="jp-samples" aria-label="日本語サンプル">
+        <p>サービスカレンダー</p>
+        <p>予約受付中</p>
+        <p>約5.1g</p>
+      </section>
+    </main>
+  </div>
 
   <script src="./assets/widget.js"></script>
   <script>
     (function () {
       function renderDynamicContent() {
+        const imgBox = document.getElementById("centered-image-box");
+        if (imgBox) {
+          const imgPreview = document.createElement("div");
+          imgPreview.className = "notice-bg-preview";
+          imgPreview.setAttribute("aria-label", "サンプル画像");
+          imgBox.innerHTML = "";
+          imgBox.appendChild(imgPreview);
+        }
+
         const box = document.getElementById("dynamic-box");
         if (!box) return;
 
         const notice = document.createElement("div");
         notice.className = "dynamic-notice";
         notice.id = "dynamic-notice-1";
-
-        const headerWrap = document.createElement("div");
-        headerWrap.className = "notice-header";
 
         const badge = document.createElement("span");
         badge.className = "badge";
@@ -39,19 +92,8 @@
         desc.className = "desc";
         desc.textContent = "動的なスクリプトによって追加された案内メッセージです。";
 
-        const mediaWrap = document.createElement("div");
-        mediaWrap.className = "notice-media";
-
-        const imgPreview = document.createElement("div");
-        imgPreview.className = "notice-bg-preview";
-        imgPreview.setAttribute("aria-label", "サンプル画像");
-
-        mediaWrap.appendChild(imgPreview);
-        headerWrap.appendChild(badge);
-        headerWrap.appendChild(desc);
-
-        notice.appendChild(headerWrap);
-        notice.appendChild(mediaWrap);
+        notice.appendChild(badge);
+        notice.appendChild(desc);
 
         box.innerHTML = "";
         box.appendChild(notice);
