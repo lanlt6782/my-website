@@ -1,26 +1,122 @@
-from pathlib import Path
-
-
-def create_shift_jis_sample(output_path: str = "sample_sjis.html") -> None:
-  html_content = """<!DOCTYPE html>
-<html lang="ja">
+<!DOCTYPE html>
+<html lang="vi">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS">
-  <title>Shift_JIS テストページ</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test file HTML Shift_JIS thật</title>
+  <script src="https://cdn.jsdelivr.net/npm/encoding-japanese@2.2.0/encoding.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px;
+      background: #f5f7fa;
+      color: #1f2937;
+    }
+    .box {
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .preview {
+      border: 1px dashed #9ca3af;
+      border-radius: 6px;
+      padding: 12px;
+      background: #fafafa;
+      margin-top: 10px;
+    }
+    .hex {
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      background: #111827;
+      color: #e5e7eb;
+      padding: 10px;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+    ul { padding-left: 20px; }
+  </style>
 </head>
 <body>
-  <h1>こんにちは、Shift_JIS！</h1>
-  <p>日本語テスト：東京・大阪・京都</p>
-  <p>半角カタカナテスト：ｶﾀｶﾅ ﾃｽﾄ</p>
-  <p>拡張文字テスト：㈱ ① Ⅱ</p>
+  <div class="box">
+    <h2>1. Chọn file HTML encoded Shift_JIS</h2>
+    <input type="file" id="sjisFileInput" accept=".html,.htm" />
+    <div id="fileInfo" style="margin-top: 10px; font-weight: 600;">Chưa chọn file nào.</div>
+  </div>
+
+  <div class="box">
+    <h2>2. Byte Shift_JIS gốc (64 byte đầu)</h2>
+    <div id="hexOutput" class="hex">-</div>
+  </div>
+
+  <div class="box">
+    <h2>3. Nội dung sau khi giải mã Shift_JIS → Unicode</h2>
+    <div id="decodedPreview" class="preview">Chưa có dữ liệu.</div>
+  </div>
+
+  <div class="box">
+    <h2>4. Các đoạn text trích xuất để kiểm tra dịch</h2>
+    <ul id="textList"></ul>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("sjisFileInput");
+    const fileInfo = document.getElementById("fileInfo");
+    const hexOutput = document.getElementById("hexOutput");
+    const decodedPreview = document.getElementById("decodedPreview");
+    const textList = document.getElementById("textList");
+
+    fileInput.addEventListener("change", (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const bytes = new Uint8Array(reader.result);
+        const detected = Encoding.detect(bytes) || "UNKNOWN";
+
+        // Giải mã trực tiếp từ byte Shift_JIS sang chuỗi Unicode
+        const unicodeCodes = Encoding.convert(bytes, {
+          to: "UNICODE",
+          from: "SJIS"
+        });
+        const htmlString = Encoding.codeToString(unicodeCodes);
+
+        fileInfo.textContent = `File: ${file.name} (${bytes.length} bytes) | Encoding phát hiện: ${detected}`;
+        hexOutput.textContent =
+          Array.from(bytes.slice(0, 64))
+            .map((b) => b.toString(16).padStart(2, "0").toUpperCase())
+            .join(" ") || "-";
+
+        decodedPreview.innerHTML = htmlString;
+
+        // Trích xuất text node để rà soát từng cụm từ/câu
+        const doc = new DOMParser().parseFromString(htmlString, "text/html");
+        textList.innerHTML = "";
+
+        if (doc.title && doc.title.trim()) {
+          const li = document.createElement("li");
+          li.textContent = `[Title] ${doc.title.trim()}`;
+          textList.appendChild(li);
+        }
+
+        const walker = document.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          const text = node.nodeValue.replace(/\s+/g, " ").trim();
+          if (text) {
+            const li = document.createElement("li");
+            li.textContent = text;
+            textList.appendChild(li);
+          }
+        }
+      };
+
+      reader.readAsArrayBuffer(file);
+    });
+  </script>
 </body>
 </html>
-"""
-  # Encode trực tiếp sang cp932 để ghi byte thô chuẩn Shift_JIS / Windows-31J
-  raw_bytes = html_content.encode("cp932")
-  Path(output_path).write_bytes(raw_bytes)
-  print(f"Đã tạo {output_path} ({len(raw_bytes)} bytes, encoding: cp932/Shift_JIS)")
-
-
-if __name__ == "__main__":
-  create_shift_jis_sample()
