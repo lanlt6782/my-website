@@ -1,38 +1,154 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <script src="https://localhost:4566/shutto-translation-development3/trans.js?id=8"></script>
-  <meta charset="Shift_JIS">
-  <title>テストページ｜Shift_JIS文字化け確認</title>
+ <script src="https://localhost:4566/shutto-translation-development3/trans.js?id=8"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTMLテストページ</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f9;
+            transition: background-color 0.25s ease;
+        }
+        .corner-image {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            width: 72px;
+            height: 72px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+            border: 2px solid #ffffff;
+            background-color: #e9ecef;
+            z-index: 1000;
+        }
+        .test-card {
+            background-color: #ffffff;
+            padding: 28px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            max-width: 420px;
+            width: 100%;
+        }
+        h1 {
+            font-size: 22px;
+            color: #222;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #555;
+            margin-top: 0;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .phone-button {
+            display: inline-block;
+            padding: 12px 22px;
+            font-size: 17px;
+            font-weight: bold;
+            color: #fff;
+            background-color: #28a745;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background-color 0.25s;
+        }
+        .phone-button:hover {
+            background-color: #218838;
+        }
+        .test-controls {
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        button.btn-secondary {
+            padding: 8px 14px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            background: #f8f9fa;
+            color: #333;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button.btn-secondary:hover {
+            background: #e9ecef;
+        }
+        #status-text {
+            margin-top: 14px;
+            font-size: 13px;
+            color: #666;
+        }
+    </style>
 </head>
 <body>
-  <header>
-    <h1>株式会社サンプル（㈱）お知らせ</h1>
-    <p>対象期間：2026年4月1日～2026年12月31日―年末年始を除く</p>
-  </header>
 
-  <main>
-    <section>
-      <h2>① 重要なお知らせ</h2>
-      <p>システムのメンテナンスを実施いたします。ご不便をおかけしますが、ご理解とご協力をお願いいたします。</p>
-      <ul>
-        <li>メンテナンス時間：午前2時00分～午前5時00分</li>
-        <li>対象サービス：海外検索エンジン対応・多言語表示機能</li>
-        <li>お問い合わせ窓口：サポートセンターまでご連絡ください。</li>
-      </ul>
-    </section>
+    <img
+        id="cornerImg"
+        src="images/child-1837375_1280.png"
+        alt="左上の画像"
+        class="corner-image"
+    >
 
-    <section>
-      <h2>② よくあるご質問</h2>
-      <dl>
-        <dt>Q. 文字化けは発生しますか？</dt>
-        <dd>A. Shift_JISから内部処理（iconv-lite / encoding-japanese）を経て正しく変換・翻訳されれば、文字化けは発生しません。</dd>
-      </dl>
-    </section>
-  </main>
+    <div class="test-card">
+        <h1>画面テストページ</h1>
+        <p>左上の画像表示、連絡先ボタン、基本操作を確認できます。</p>
 
-  <footer>
-    <small>© 2026 サンプル株式会社 All Rights Reserved.</small>
-  </footer>
+        <!-- 0901234567 をご自身の電話番号に変更してください -->
+        <a href="tel:0901234567" class="phone-button">
+            📞 090 123 4567
+        </a>
+
+        <div class="test-controls">
+            <button type="button" class="btn-secondary" id="toggleBgBtn">背景色を変更</button>
+            <button type="button" class="btn-secondary" id="checkImgBtn">画像を確認</button>
+        </div>
+
+        <div id="status-text">確認待ち...</div>
+    </div>
+
+    <script>
+        const img = document.getElementById("cornerImg");
+        const statusText = document.getElementById("status-text");
+        const toggleBgBtn = document.getElementById("toggleBgBtn");
+        const checkImgBtn = document.getElementById("checkImgBtn");
+
+        const colors = ["#f4f4f9", "#e8f4f8", "#fff7e6", "#eef8ee"];
+        let colorIndex = 0;
+
+        toggleBgBtn.addEventListener("click", () => {
+            colorIndex = (colorIndex + 1) % colors.length;
+            document.body.style.backgroundColor = colors[colorIndex];
+            statusText.textContent = "背景色を変更しました: " + colors[colorIndex];
+        });
+
+        function updateImageStatus() {
+            if (img.complete && img.naturalWidth > 0) {
+                statusText.textContent = "✅ 画像の読み込みに成功しました（" + img.naturalWidth + "×" + img.naturalHeight + "px）。";
+            } else {
+                statusText.textContent = "⚠️ 画像を読み込めませんでした: " + img.getAttribute("src");
+            }
+        }
+
+        img.addEventListener("load", updateImageStatus);
+        img.addEventListener("error", updateImageStatus);
+        checkImgBtn.addEventListener("click", updateImageStatus);
+    </script>
+
 </body>
 </html>
