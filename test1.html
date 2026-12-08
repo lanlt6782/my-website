@@ -1,80 +1,37 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hosting CSS/JS Rewrite Test</title>
-  <link rel="stylesheet" href="./assets/app.css">
+  <meta charset="Shift_JIS">
+  <title>テストページ｜Shift_JIS文字化け確認</title>
 </head>
 <body>
   <header>
-    <h1>お知らせ一覧</h1>
-    <p id="static-intro">こちらは初期表示のテキストです。</p>
+    <h1>株式会社サンプル（㈱）お知らせ</h1>
+    <p>対象期間：2026年4月1日～2026年12月31日―年末年始を除く</p>
   </header>
 
   <main>
-    <div id="dynamic-box"></div>
-    <button id="btn-add-item" type="button">項目を追加</button>
+    <section>
+      <h2>① 重要なお知らせ</h2>
+      <p>システムのメンテナンスを実施いたします。ご不便をおかけしますが、ご理解とご協力をお願いいたします。</p>
+      <ul>
+        <li>メンテナンス時間：午前2時00分～午前5時00分</li>
+        <li>対象サービス：海外検索エンジン対応・多言語表示機能</li>
+        <li>お問い合わせ窓口：サポートセンターまでご連絡ください。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>② よくあるご質問</h2>
+      <dl>
+        <dt>Q. 文字化けは発生しますか？</dt>
+        <dd>A. Shift_JISから内部処理（iconv-lite / encoding-japanese）を経て正しく変換・翻訳されれば、文字化けは発生しません。</dd>
+      </dl>
+    </section>
   </main>
 
-  <script src="./assets/widget.js"></script>
-  <script>
-    (function () {
-      function renderDynamicContent() {
-        const box = document.getElementById("dynamic-box");
-        if (!box) return;
-
-        const notice = document.createElement("div");
-        notice.className = "dynamic-notice";
-        notice.id = "dynamic-notice-1";
-
-        const headerWrap = document.createElement("div");
-        headerWrap.className = "notice-header";
-
-        const badge = document.createElement("span");
-        badge.className = "badge";
-        badge.textContent = "新着情報";
-
-        const desc = document.createElement("p");
-        desc.className = "desc";
-        desc.textContent = "動的なスクリプトによって追加された案内メッセージです。";
-
-        const mediaWrap = document.createElement("div");
-        mediaWrap.className = "notice-media";
-
-        const imgPreview = document.createElement("div");
-        imgPreview.className = "notice-bg-preview";
-        imgPreview.setAttribute("aria-label", "サンプル画像");
-
-        mediaWrap.appendChild(imgPreview);
-        headerWrap.appendChild(badge);
-        headerWrap.appendChild(desc);
-
-        notice.appendChild(headerWrap);
-        notice.appendChild(mediaWrap);
-
-        box.innerHTML = "";
-        box.appendChild(notice);
-      }
-
-      document.addEventListener("DOMContentLoaded", function () {
-        renderDynamicContent();
-
-        const btn = document.getElementById("btn-add-item");
-        let count = 1;
-        if (btn) {
-          btn.addEventListener("click", function () {
-            const box = document.getElementById("dynamic-box");
-            if (!box) return;
-            count += 1;
-            const extra = document.createElement("p");
-            extra.className = "extra-item";
-            extra.textContent = "追加項目 #" + count + "：クリックで更新されたDOM";
-            box.appendChild(extra);
-          });
-        }
-      });
-    })();
-  </script>
+  <footer>
+    <small>© 2026 サンプル株式会社 All Rights Reserved.</small>
+  </footer>
 </body>
 </html>
