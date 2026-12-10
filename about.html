@@ -1,71 +1,250 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="ja">
 <head>
+    <script src="https://dev-d.sc-shutto-translation.com/trans.js?id=1449"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>プリンターガイド｜家庭用・オフィス用プリンターの選び方</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --border: #e2e8f0;
+      --tag-bg: #eff6ff;
+    }
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liên hệ - Số điện thoại</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            background-color: #f4f4f9;
-        }
-        .corner-image {
-            position: fixed;
-            top: 16px;
-            left: 16px;
-            width: 80px;
-            height: 80px;
-            object-fit: cover;
-            border-radius: 10px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-            z-index: 1000;
-        }
-        .contact-card {
-            background-color: #ffffff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            text-align: center;
-        }
-        h2 {
-            color: #333;
-            margin-bottom: 20px;
-        }
-        .phone-button {
-            display: inline-block;
-            padding: 12px 24px;
-            font-size: 18px;
-            font-weight: bold;
-            color: #fff;
-            background-color: #28a745;
-            text-decoration: none;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-        }
-        .phone-button:hover {
-            background-color: #218838;
-        }
-    </style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", "Noto Sans JP", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    header p {
+      max-width: 640px;
+      margin: 0 auto 1.5rem;
+      opacity: 0.92;
+      font-size: 1rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background-color: #ffffff;
+      color: var(--accent-dark);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.75rem 1.6rem;
+      border-radius: 999px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 2.5rem auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      padding-left: 0.75rem;
+      border-left: 4px solid var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    th, td {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .checklist {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem 1.6rem;
+    }
+
+    .checklist label {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.45rem 0;
+      cursor: pointer;
+      font-size: 0.96rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <h1>プリンター選び完全ガイド</h1>
+    <p>写真印刷、文書作成、仕事での大量印刷まで。用途に合ったプリンターの種類とチェックポイントをわかりやすくまとめました。</p>
+    <a href="#compare" class="cta-btn">機種タイプを比較する</a>
+  </header>
 
-    <img src="images/child-1837375_1280.png" alt="Ảnh nhỏ góc trái" class="corner-image">
+  <main>
+    <section>
+      <h2>主なプリンターの種類</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="badge">家庭・写真向き</span>
+          <h3>インクジェットプリンター</h3>
+          <p>鮮やかなカラー表現が得意で、年賀状や写真、教材の印刷に最適です。大容量インクタンク搭載モデルならランニングコストも抑えられます。</p>
+        </article>
+        <article class="card">
+          <span class="badge">仕事・高速向き</span>
+          <h3>レーザープリンター</h3>
+          <p>トナーを使って文字や資料をくっきり高速印刷します。にじみにくく、ビジネス文書や請求書を大量に出力する環境にぴったりです。</p>
+        </article>
+        <article class="card">
+          <span class="badge">省スペース・多機能</span>
+          <h3>複合機（A4 / A3対応）</h3>
+          <p>印刷だけでなくスキャンやコピー、FAX機能を備えたモデルです。在宅ワークや店舗運営で書類の電子化を頻繁に行う場合に便利です。</p>
+        </article>
+      </div>
+    </section>
 
-    <div class="contact-card">
-        <h2>Thông Tin Liên Hệ</h2>
-        <p>Bấm vào nút bên dưới để gọi ngay:</p>
-        
-        <!-- Thay 0901234567 bằng số điện thoại của bạn -->
-        <a href="tel:0901234567" class="phone-button">
-            📞 090 123 4567
-        </a>
-    </div>
+    <section id="compare">
+      <h2>タイプ別比較表</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>比較項目</th>
+            <th>インクジェット</th>
+            <th>レーザー</th>
+            <th>複合機（多機能）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>主な用途</td>
+            <td>写真・カラー印刷・家庭学習</td>
+            <td>ビジネス文書・大量モノクロ印刷</td>
+            <td>印刷＋スキャン＋コピー</td>
+          </tr>
+          <tr>
+            <td>印刷速度</td>
+            <td>標準〜やや速め</td>
+            <td>非常に速い</td>
+            <td>機種により異なる</td>
+          </tr>
+          <tr>
+            <td>本体サイズ</td>
+            <td>コンパクトなものが多い</td>
+            <td>やや大きめ・重め</td>
+            <td>機能数に応じて中〜大型</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
+    <section>
+      <h2>購入前のチェックリスト</h2>
+      <div class="checklist">
+        <label><input type="checkbox" /> <span>対応用紙サイズ（A4で十分か、A3が必要か）を確認した</span></label>
+        <label><input type="checkbox" /> <span>Wi-Fiやスマートフォンからの直接印刷に対応しているか確認した</span></label>
+        <label><input type="checkbox" /> <span>自動両面印刷やADF（自動原稿送り装置）が必要か検討した</span></label>
+        <label><input type="checkbox" /> <span>インク・トナー代などランニングコストを試算した</span></label>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 プリンターガイド｜用途に合わせた最適な一台を見つけましょう</p>
+  </footer>
 </body>
 </html>
