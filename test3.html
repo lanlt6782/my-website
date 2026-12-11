@@ -5,9 +5,9 @@
   <script src="https://dev-d.sc-shutto-translation.com/trans.js?id=1449"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HTMLテストページ</title>
+    <title>🧪 HTMLテストページ</title>
     <style>
-        * {
+- {
             box-sizing: border-box;
         }
         body {
@@ -102,25 +102,25 @@
     <img
         id="cornerImg"
         src="images/child-1837375_1280.png"
-        alt="左上の画像"
+        alt="🖼️ 左上の画像"
         class="corner-image"
     >
 
     <div class="test-card">
-        <h1>画面テストページ3</h1>
-        <p>左上の画像表示、連絡先ボタン、基本操作を確認できます。</p>
+        <h1>🖥️ 画面テストページ3</h1>
+        <p>🖼️ 左上の画像表示、📞 連絡先ボタン、⚙️ 基本操作を確認できます。</p>
 
-        <!-- 0901234567 をご自身の電話番号に変更してください -->
+        <!-- 📞 0901234567 をご自身の電話番号に変更してください -->
         <a href="tel:0901234567" class="phone-button">
             📞 090 123 4567
         </a>
 
         <div class="test-controls">
-            <button type="button" class="btn-secondary" id="toggleBgBtn">背景色を変更</button>
-            <button type="button" class="btn-secondary" id="checkImgBtn">画像を確認</button>
+            <button type="button" class="btn-secondary" id="toggleBgBtn">🎨 背景色を変更</button>
+            <button type="button" class="btn-secondary" id="checkImgBtn">🖼️ 画像を確認</button>
         </div>
 
-        <div id="status-text">確認待ち...</div>
+        <div id="status-text">⏳ 確認待ち...</div>
     </div>
 
     <script>
@@ -135,7 +135,7 @@
         toggleBgBtn.addEventListener("click", () => {
             colorIndex = (colorIndex + 1) % colors.length;
             document.body.style.backgroundColor = colors[colorIndex];
-            statusText.textContent = "背景色を変更しました: " + colors[colorIndex];
+            statusText.textContent = "🎨 背景色を変更しました: " + colors[colorIndex];
         });
 
         function updateImageStatus() {
