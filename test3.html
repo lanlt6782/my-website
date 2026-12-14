@@ -1,155 +1,55 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<link rel="canonical" href="https://lanlt6782.github.io/my-website/test1"/>
-  <script src="https://dev-d.sc-shutto-translation.com/trans.js?id=1449"></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🧪 HTMLテストページ </title>
-    <style>
-- {
-            box-sizing: border-box;
-        }
-        body {
-            font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-            background-color: #f4f4f9;
-            transition: background-color 0.25s ease;
-        }
-        .corner-image {
-            position: fixed;
-            top: 16px;
-            left: 16px;
-            width: 72px;
-            height: 72px;
-            object-fit: cover;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-            border: 2px solid #ffffff;
-            background-color: #e9ecef;
-            z-index: 1000;
-        }
-        .test-card {
-            background-color: #ffffff;
-            padding: 28px 24px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            text-align: center;
-            max-width: 420px;
-            width: 100%;
-        }
-        h1 {
-            font-size: 22px;
-            color: #222;
-            margin-top: 0;
-            margin-bottom: 10px;
-        }
-        p {
-            color: #555;
-            margin-top: 0;
-            margin-bottom: 20px;
-            line-height: 1.6;
-        }
-        .phone-button {
-            display: inline-block;
-            padding: 12px 22px;
-            font-size: 17px;
-            font-weight: bold;
-            color: #fff;
-            background-color: #28a745;
-            text-decoration: none;
-            border-radius: 6px;
-            transition: background-color 0.25s;
-        }
-        .phone-button:hover {
-            background-color: #218838;
-        }
-        .test-controls {
-            margin-top: 24px;
-            padding-top: 18px;
-            border-top: 1px solid #eee;
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        button.btn-secondary {
-            padding: 8px 14px;
-            font-size: 14px;
-            border: 1px solid #ccc;
-            background: #f8f9fa;
-            color: #333;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-        button.btn-secondary:hover {
-            background: #e9ecef;
-        }
-        #status-text {
-            margin-top: 14px;
-            font-size: 13px;
-            color: #666;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>英数字除外テストページ（数字・記号のみ）</title>
 </head>
 <body>
+  <main id="test-container">
+    <h1>英数字除外テスト：数字・記号のみフレーズ検証</h1>
 
-    <img
-        id="cornerImg"
-        src="images/child-1837375_1280.png"
-        alt="🖼️ 左上の画像 \uD83D"
-        class="corner-image"
-    >
+    <!-- 1. 数字のみ -->
+    <section>
+      <h2>1. 数字のみのフレーズ</h2>
+      <p class="test-case" id="num-only-1">12345</p>
+      <p class="test-case" id="num-only-2">2026</p>
+      <p class="test-case" id="num-only-3">090-1234-5678</p>
+      <p class="test-case" id="num-only-4">100,000</p>
+      <p class="test-case" id="num-only-5">3.141592</p>
+    </section>
 
-    <div class="test-card">
-        <h1>🖥️ 画面テストページ3</h1>
-        <p>🖼️ 左上の画像表示、📞 連絡先ボタン、⚙️ 基本操作を確認できます。 \uD83D</p>
+    <!-- 2. 記号のみ -->
+    <section>
+      <h2>2. 記号のみのフレーズ</h2>
+      <p class="test-case" id="sym-only-1">---</p>
+      <p class="test-case" id="sym-only-2">***</p>
+      <p class="test-case" id="sym-only-3">///</p>
+      <p class="test-case" id="sym-only-4">！？・…</p>
+      <p class="test-case" id="sym-only-5">@#$%&amp;*</p>
+    </section>
 
-        <!-- 📞 0901234567 をご自身の電話番号に変更してください \uD83D\uDE00 -->
-        <a href="tel:0901234567" class="phone-button">
-            📞 090 123 4567 \uD83D\uDE00
-        </a>
+    <!-- 3. 数字＋記号のみ（英字なし） -->
+    <section>
+      <h2>3. 数字と記号のみのフレーズ</h2>
+      <p class="test-case" id="num-sym-1">¥1,980</p>
+      <p class="test-case" id="num-sym-2">$99.99</p>
+      <p class="test-case" id="num-sym-3">100%</p>
+      <p class="test-case" id="num-sym-4">2026/12/14 13:45</p>
+      <p class="test-case" id="num-sym-5">(1) / [2] / {3}</p>
+      <p class="test-case" id="num-sym-6">#01 - #02 - #03</p>
+    </section>
 
-        <div class="test-controls">
-            <button type="button" class="btn-secondary" id="toggleBgBtn">🎨 背景色を変更 \uD83D\uDE00</button>
-            <button type="button" class="btn-secondary" id="checkImgBtn">🖼️ 画像を確認 \uD83D</button>
-        </div>
+    <!-- 4. 比較用：翻訳対象になり得る通常テキスト（必要に応じて確認） -->
+    <section>
+      <h2>4. 比較用テキスト</h2>
+      <p class="test-case" id="compare-text">こんにちは、テストページです。</p>
+    </section>
+  </main>
 
-        <div id="status-text">⏳ 確認待ち... \uD83D</div>
-    </div>
-
-    <script>
-        const img = document.getElementById("cornerImg");
-        const statusText = document.getElementById("status-text");
-        const toggleBgBtn = document.getElementById("toggleBgBtn");
-        const checkImgBtn = document.getElementById("checkImgBtn");
-
-        const colors = ["#f4f4f9", "#e8f4f8", "#fff7e6", "#eef8ee"];
-        let colorIndex = 0;
-
-        toggleBgBtn.addEventListener("click", () => {
-            colorIndex = (colorIndex + 1) % colors.length;
-            document.body.style.backgroundColor = colors[colorIndex];
-            statusText.textContent = "🎨 背景色を変更しました: " + colors[colorIndex] + " \\uD83D\\uDE00";
-        });
-
-        function updateImageStatus() {
-            if (img.complete && img.naturalWidth > 0) {
-                statusText.textContent = "✅ 画像の読み込みに成功しました（" + img.naturalWidth + "×" + img.naturalHeight + "px）。 \\uD83D\\uDE00";
-            } else {
-                statusText.textContent = "⚠️ 画像を読み込めませんでした: " + img.getAttribute("src") + " \\uD83D";
-            }
-        }
-
-        img.addEventListener("load", updateImageStatus);
-        img.addEventListener("error", updateImageStatus);
-        checkImgBtn.addEventListener("click", updateImageStatus);
-    </script>
-
+  <!-- 有効なサイトIDを含む導入タグをここに配置してください -->
+  <!--
+  <script src="https://example.com/tag.js" data-site-id="YOUR_ACTIVE_SITE_ID"></script>
+  -->
 </body>
 </html>
