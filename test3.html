@@ -1,73 +1,41 @@
- <!DOCTYPE html>
-<html lang="ja">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-   <script src="https://dev-d.sc-shutto-translation.com/trans.js?id=1449"></script>
+  <script src="https://dev-d.sc-shutto-translation.com/trans.js?id=1449"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>英数字除外テストページ（数字・記号・日本語日付・単位）</title>
+  <title>大文字・小文字不一致テスト（辞書は大文字／送信は小文字）</title>
 </head>
 <body>
   <main id="test-container">
-    <h1>英数字除外テスト：数字・記号・日本語日付・単位フレーズ検証</h1>
+    <h1>大文字・小文字不一致テスト：辞書は大文字設定・送信フレーズは小文字</h1>
 
-    <!-- 1. 数字のみのフレーズ -->
+    <!-- 1. 辞書に大文字登録が想定される小文字フレーズ（単一語・略語） -->
     <section>
-      <h2>1. 数字のみのフレーズ</h2>
-      <p class="test-case" id="num-only-1">12345</p>
-      <p class="test-case" id="num-only-2">2026</p>
-      <p class="test-case" id="num-only-3">090-1234-5678</p>
-      <p class="test-case" id="num-only-4">100,000</p>
-      <p class="test-case" id="num-only-5">3.141592</p>
+      <h2>1. 小文字フレーズ（単一語・略語／辞書は大文字想定）</h2>
+      <p class="test-case" id="lower-word-1">api</p>
+      <p class="test-case" id="lower-word-2">login</p>
+      <p class="test-case" id="lower-word-3">logout</p>
+      <p class="test-case" id="lower-word-4">admin</p>
+      <p class="test-case" id="lower-word-5">dashboard</p>
     </section>
 
-    <!-- 2. 記号のみのフレーズ -->
+    <!-- 2. 小文字の複合語・フレーズ（辞書に大文字で登録されやすい表現） -->
     <section>
-      <h2>2. 記号のみのフレーズ</h2>
-      <p class="test-case" id="sym-only-1">---</p>
-      <p class="test-case" id="sym-only-2">***</p>
-      <p class="test-case" id="sym-only-3">///</p>
-      <p class="test-case" id="sym-only-4">！？・…</p>
-      <p class="test-case" id="sym-only-5">@#$%&amp;*</p>
+      <h2>2. 小文字の複合語・フレーズ（辞書は大文字想定）</h2>
+      <p class="test-case" id="lower-phrase-1">sign up</p>
+      <p class="test-case" id="lower-phrase-2">new arrival</p>
+      <p class="test-case" id="lower-phrase-3">terms of service</p>
+      <p class="test-case" id="lower-phrase-4">privacy policy</p>
+      <p class="test-case" id="lower-phrase-5">free shipping</p>
     </section>
 
-    <!-- 3. 数字と記号のみのフレーズ（英字なし） -->
+    <!-- 3. 比較用：大文字フレーズ（辞書と一致するケースの対照用） -->
     <section>
-      <h2>3. 数字と記号のみのフレーズ</h2>
-      <p class="test-case" id="num-sym-1">¥1,980</p>
-      <p class="test-case" id="num-sym-2">$99.99</p>
-      <p class="test-case" id="num-sym-3">100%</p>
-      <p class="test-case" id="num-sym-4">2026/12/14 13:45</p>
-      <p class="test-case" id="num-sym-5">(1) / [2] / {3}</p>
-      <p class="test-case" id="num-sym-6">#01 - #02 - #03</p>
-    </section>
-
-    <!-- 4. 比較用テキスト -->
-    <section>
-      <h2>4. 比較用テキスト</h2>
-      <p class="test-case" id="compare-text">こんにちは、テストページです。</p>
-    </section>
-
-    <!-- 5. 日本語文字を含む日付・時刻フレーズ -->
-    <section>
-      <h2>5. 日本語文字を含む日付・時刻フレーズ</h2>
-      <p class="test-case" id="jp-date-1">2026年12月14日</p>
-      <p class="test-case" id="jp-date-2">2026年12月14日（月）</p>
-      <p class="test-case" id="jp-date-3">2026年12月14日 13時45分</p>
-      <p class="test-case" id="jp-date-4">12月14日</p>
-      <p class="test-case" id="jp-date-5">令和8年12月14日</p>
-    </section>
-
-    <!-- 6. 数値と単位を含むフレーズ（英字単位・日本語単位） -->
-    <section>
-      <h2>6. 数値と単位を含むフレーズ</h2>
-      <p class="test-case" id="unit-1">5kg</p>
-      <p class="test-case" id="unit-2">250g</p>
-      <p class="test-case" id="unit-3">180cm / 12.5mm</p>
-      <p class="test-case" id="unit-4">10km</p>
-      <p class="test-case" id="unit-5">500mL</p>
-      <p class="test-case" id="unit-6">24℃</p>
-      <p class="test-case" id="unit-7">1,980円</p>
-      <p class="test-case" id="unit-8">3個 / 2人 / 10枚 / 4本</p>
+      <h2>3. 比較用：大文字フレーズ（辞書一致確認用）</h2>
+      <p class="test-case" id="upper-ref-1">API</p>
+      <p class="test-case" id="upper-ref-2">SIGN UP</p>
+      <p class="test-case" id="upper-ref-3">NEW ARRIVAL</p>
     </section>
   </main>
 
