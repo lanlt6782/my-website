@@ -1,41 +1,43 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="https://dev-d.sc-shutto-translation.com/trans.js?id=1449"></script>
+    <script src="https://dev-d.sc-shutto-translation.com/trans.js?id=1449"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>大文字・小文字不一致テスト（辞書は大文字／送信は小文字）</title>
+  <title>大文字・小文字不一致テスト（別ワードセット）</title>
 </head>
 <body>
   <main id="test-container">
-    <h1>大文字・小文字不一致テスト：辞書は大文字設定・送信フレーズは小文字</h1>
+    <h1>大文字・小文字不一致テスト：別ワードセット（辞書は大文字／送信は小文字）</h1>
 
-    <!-- 1. 辞書に大文字登録が想定される小文字フレーズ（単一語・略語） -->
+    <!-- 1. 小文字フレーズ（単一語・略語／辞書は大文字想定） -->
     <section>
       <h2>1. 小文字フレーズ（単一語・略語／辞書は大文字想定）</h2>
-      <p class="test-case" id="lower-word-1">api</p>
-      <p class="test-case" id="lower-word-2">login</p>
-      <p class="test-case" id="lower-word-3">logout</p>
-      <p class="test-case" id="lower-word-4">admin</p>
-      <p class="test-case" id="lower-word-5">dashboard</p>
+      <p class="test-case" id="alt-word-1">submit</p>
+      <p class="test-case" id="alt-word-2">cancel</p>
+      <p class="test-case" id="alt-word-3">checkout</p>
+      <p class="test-case" id="alt-word-4">help</p>
+      <p class="test-case" id="alt-word-5">faq</p>
     </section>
 
-    <!-- 2. 小文字の複合語・フレーズ（辞書に大文字で登録されやすい表現） -->
+    <!-- 2. 小文字の複合語・フレーズ（辞書は大文字想定） -->
     <section>
       <h2>2. 小文字の複合語・フレーズ（辞書は大文字想定）</h2>
-      <p class="test-case" id="lower-phrase-1">sign up</p>
-      <p class="test-case" id="lower-phrase-2">new arrival</p>
-      <p class="test-case" id="lower-phrase-3">terms of service</p>
-      <p class="test-case" id="lower-phrase-4">privacy policy</p>
-      <p class="test-case" id="lower-phrase-5">free shipping</p>
+      <p class="test-case" id="alt-phrase-1">flash sale</p>
+      <p class="test-case" id="alt-phrase-2">add to cart</p>
+      <p class="test-case" id="alt-phrase-3">order history</p>
+      <p class="test-case" id="alt-phrase-4">account settings</p>
+      <p class="test-case" id="alt-phrase-5">contact us</p>
     </section>
 
-    <!-- 3. 比較用：大文字フレーズ（辞書と一致するケースの対照用） -->
+    <!-- 3. 比較用：大文字フレーズ（辞書一致確認用） -->
     <section>
       <h2>3. 比較用：大文字フレーズ（辞書一致確認用）</h2>
-      <p class="test-case" id="upper-ref-1">API</p>
-      <p class="test-case" id="upper-ref-2">SIGN UP</p>
-      <p class="test-case" id="upper-ref-3">NEW ARRIVAL</p>
+      <p class="test-case" id="alt-upper-1">SUBMIT</p>
+      <p class="test-case" id="alt-upper-2">CHECKOUT</p>
+      <p class="test-case" id="alt-upper-3">ADD TO CART</p>
     </section>
   </main>
 
