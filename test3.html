@@ -1,18 +1,18 @@
-<!DOCTYPE html>
-<html lang="vi">
+ <!DOCTYPE html>
+<html lang="ja">
 <head>
-  <script src="https://dev-d.sc-shutto-translation.com/trans.js?id=1449"></script>
+   <script src="https://dev-d.sc-shutto-translation.com/trans.js?id=1449"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trang test loại trừ số, ký hiệu và ngày tháng có tiếng Nhật</title>
+  <title>英数字除外テストページ（数字・記号・日本語日付・単位）</title>
 </head>
 <body>
   <main id="test-container">
-    <h1>Test loại trừ chữ &amp; số: Số/ký hiệu thuần túy &amp; Ngày tháng kèm tiếng Nhật</h1>
+    <h1>英数字除外テスト：数字・記号・日本語日付・単位フレーズ検証</h1>
 
-    <!-- 1. Chỉ có số -->
+    <!-- 1. 数字のみのフレーズ -->
     <section>
-      <h2>1. Cụm chỉ gồm số</h2>
+      <h2>1. 数字のみのフレーズ</h2>
       <p class="test-case" id="num-only-1">12345</p>
       <p class="test-case" id="num-only-2">2026</p>
       <p class="test-case" id="num-only-3">090-1234-5678</p>
@@ -20,19 +20,19 @@
       <p class="test-case" id="num-only-5">3.141592</p>
     </section>
 
-    <!-- 2. Chỉ có ký hiệu -->
+    <!-- 2. 記号のみのフレーズ -->
     <section>
-      <h2>2. Cụm chỉ gồm ký hiệu</h2>
+      <h2>2. 記号のみのフレーズ</h2>
       <p class="test-case" id="sym-only-1">---</p>
       <p class="test-case" id="sym-only-2">***</p>
       <p class="test-case" id="sym-only-3">///</p>
-      <p class="test-case" id="sym-only-4">!?・…</p>
+      <p class="test-case" id="sym-only-4">！？・…</p>
       <p class="test-case" id="sym-only-5">@#$%&amp;*</p>
     </section>
 
-    <!-- 3. Chỉ có số và ký hiệu (không có chữ) -->
+    <!-- 3. 数字と記号のみのフレーズ（英字なし） -->
     <section>
-      <h2>3. Cụm chỉ gồm số và ký hiệu</h2>
+      <h2>3. 数字と記号のみのフレーズ</h2>
       <p class="test-case" id="num-sym-1">¥1,980</p>
       <p class="test-case" id="num-sym-2">$99.99</p>
       <p class="test-case" id="num-sym-3">100%</p>
@@ -41,24 +41,37 @@
       <p class="test-case" id="num-sym-6">#01 - #02 - #03</p>
     </section>
 
-    <!-- 4. Văn bản đối chứng -->
+    <!-- 4. 比較用テキスト -->
     <section>
-      <h2>4. Văn bản đối chứng</h2>
-      <p class="test-case" id="compare-text">Xin chào, đây là trang kiểm thử.</p>
+      <h2>4. 比較用テキスト</h2>
+      <p class="test-case" id="compare-text">こんにちは、テストページです。</p>
     </section>
 
-    <!-- 5. Ngày tháng năm có ký tự tiếng Nhật -->
+    <!-- 5. 日本語文字を含む日付・時刻フレーズ -->
     <section>
-      <h2>5. Ngày tháng năm kèm ký tự tiếng Nhật</h2>
+      <h2>5. 日本語文字を含む日付・時刻フレーズ</h2>
       <p class="test-case" id="jp-date-1">2026年12月14日</p>
       <p class="test-case" id="jp-date-2">2026年12月14日（月）</p>
       <p class="test-case" id="jp-date-3">2026年12月14日 13時45分</p>
       <p class="test-case" id="jp-date-4">12月14日</p>
       <p class="test-case" id="jp-date-5">令和8年12月14日</p>
     </section>
+
+    <!-- 6. 数値と単位を含むフレーズ（英字単位・日本語単位） -->
+    <section>
+      <h2>6. 数値と単位を含むフレーズ</h2>
+      <p class="test-case" id="unit-1">5kg</p>
+      <p class="test-case" id="unit-2">250g</p>
+      <p class="test-case" id="unit-3">180cm / 12.5mm</p>
+      <p class="test-case" id="unit-4">10km</p>
+      <p class="test-case" id="unit-5">500mL</p>
+      <p class="test-case" id="unit-6">24℃</p>
+      <p class="test-case" id="unit-7">1,980円</p>
+      <p class="test-case" id="unit-8">3個 / 2人 / 10枚 / 4本</p>
+    </section>
   </main>
 
-  <!-- Gắn thẻ nhúng có Site ID hợp lệ vào đây -->
+  <!-- 有効なサイトIDを含む導入タグをここに配置してください -->
   <!--
   <script src="https://example.com/tag.js" data-site-id="YOUR_ACTIVE_SITE_ID"></script>
   -->
