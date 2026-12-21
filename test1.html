@@ -1,156 +1,328 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="vi">
 <head>
-<script src="https://dev-d.sc-shutto-translation.com/trans.js?id=1450"></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HTMLテストページ</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-        body {
-            font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-            background-color: #f4f4f9;
-            transition: background-color 0.25s ease;
-        }
-        .corner-image {
-            position: fixed;
-            top: 16px;
-            left: 16px;
-            width: 72px;
-            height: 72px;
-            object-fit: cover;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-            border: 2px solid #ffffff;
-            background-color: #e9ecef;
-            z-index: 1000;
-        }
-        .test-card {
-            background-color: #ffffff;
-            padding: 28px 24px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            text-align: center;
-            max-width: 420px;
-            width: 100%;
-        }
-        h1 {
-            font-size: 22px;
-            color: #222;
-            margin-top: 0;
-            margin-bottom: 10px;
-        }
-        p {
-            color: #555;
-            margin-top: 0;
-            margin-bottom: 20px;
-            line-height: 1.6;
-        }
-        .phone-button {
-            display: inline-block;
-            padding: 12px 22px;
-            font-size: 17px;
-            font-weight: bold;
-            color: #fff;
-            background-color: #28a745;
-            text-decoration: none;
-            border-radius: 6px;
-            transition: background-color 0.25s;
-        }
-        .phone-button:hover {
-            background-color: #218838;
-        }
-        .test-controls {
-            margin-top: 24px;
-            padding-top: 18px;
-            border-top: 1px solid #eee;
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        button.btn-secondary {
-            padding: 8px 14px;
-            font-size: 14px;
-            border: 1px solid #ccc;
-            background: #f8f9fa;
-            color: #333;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-        button.btn-secondary:hover {
-            background: #e9ecef;
-        }
-        #status-text {
-            margin-top: 14px;
-            font-size: 13px;
-            color: #666;
-        }
-    </style>
+    <script src="https://dev-d.sc-shutto-translation.com/trans.js?id=1450"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Agency Proxy & SPA/AJAX Test Harness (MT-44)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #0b1220;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel-2);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+    h1 { margin: 0; font-size: 18px; }
+    .sub { color: var(--muted); font-size: 13px; }
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+      display: grid;
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 13px;
+    }
+    textarea { min-height: 76px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    button {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #0284c7;
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.secondary { background: #334155; }
+    button.ok { background: #15803d; }
+    button.warn { background: #b45309; }
+    button:hover { filter: brightness(1.08); }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .preset-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .preset-btn.active { border-color: var(--accent); color: var(--accent); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .b-ok { background: rgba(34,197,94,.18); color: #86efac; }
+    .b-err { background: rgba(239,68,68,.18); color: #fca5a5; }
+    .b-warn { background: rgba(245,158,11,.18); color: #fcd34d; }
+    pre {
+      margin: 0;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 12px;
+      max-height: 360px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .sample-links a {
+      color: var(--accent);
+      margin-right: 16px;
+      font-size: 13px;
+    }
+  </style>
 </head>
 <body>
-
-    <img
-        id="cornerImg"
-        src="images/child-1837375_1280.png"
-        alt="左上の画像"
-        class="corner-image"
-    >
-
-    <div class="test-card">
-       <h1>これは新しく追加されたフレーズです1。</h1>
-         <h1>これは新しく追加されたフレーズです。</h1>
-        <h1>画面テストページ1</h1>
-        <p>左上の画像表示、連絡先ボタン、基本操作を確認できます。</p>
-
-        <!-- 0901234567 をご自身の電話番号に変更してください -->
-        <a href="tel:0901234567" class="phone-button">
-            📞 090 123 4567
-        </a>
-
-        <div class="test-controls">
-            <button type="button" class="btn-secondary" id="toggleBgBtn">背景色を変更</button>
-            <button type="button" class="btn-secondary" id="checkImgBtn">画像を確認</button>
-        </div>
-
-        <div id="status-text">確認待ち...</div>
+  <header>
+    <div>
+      <h1>E-Agency Proxy &amp; SPA/AJAX Test Harness (MT-44)</h1>
+      <div class="sub">Kiểm thử Fetch/XHR, Search/Filter/Load More, CORS, Method CRUD, Cache/Proxy Transform &amp; DOM inspection</div>
     </div>
+    <div class="row" style="margin:0;">
+      <button class="secondary" onclick="runAllPresets()">Chạy tất cả TD-44-01..09</button>
+      <button class="secondary" onclick="exportLogs()">Export JSON Log</button>
+      <button class="secondary" onclick="clearLogs()">Xóa Log</button>
+    </div>
+  </header>
 
-    <script>
-        const img = document.getElementById("cornerImg");
-        const statusText = document.getElementById("status-text");
-        const toggleBgBtn = document.getElementById("toggleBgBtn");
-        const checkImgBtn = document.getElementById("checkImgBtn");
+  <main>
+    <section class="card">
+      <h2>1. Cấu hình Endpoint Test</h2>
+      <div class="grid">
+        <div>
+          <label for="baseUrl">Target Base URL (mặc định = origin hiện tại)</label>
+          <input id="baseUrl" type="text" placeholder="https://nhvu1xbzy.dev-proxy.example.com" />
+        </div>
+        <div>
+          <label for="endpointPath">Endpoint Path (SPA/AJAX API hoặc mock)</label>
+          <input id="endpointPath" type="text" value="/api/search" />
+        </div>
+        <div>
+          <label for="method">HTTP Method</label>
+          <select id="method">
+            <option>GET</option>
+            <option>POST</option>
+            <option>PUT</option>
+            <option>PATCH</option>
+            <option>DELETE</option>
+            <option>OPTIONS</option>
+          </select>
+        </div>
+        <div>
+          <label for="transport">Cơ chế gửi</label>
+          <select id="transport">
+            <option value="fetch">fetch()</option>
+            <option value="xhr">XMLHttpRequest (XHR)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid" style="margin-top:12px;">
+        <div>
+          <label for="queryParams">Query String (không cần dấu ?)</label>
+          <input id="queryParams" type="text" value="q=ガイド&page=1" />
+        </div>
+        <div>
+          <label for="originHeader">Custom Header X-Test-Origin (lưu ý: trình duyệt chặn ghi đè Origin/Host)</label>
+          <input id="customOrigin" type="text" placeholder="https://dev-admin.example.com" />
+        </div>
+        <div>
+          <label for="credentials">Credentials mode (fetch)</label>
+          <select id="credentials">
+            <option value="include">include</option>
+            <option value="same-origin">same-origin</option>
+            <option value="omit">omit</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <label for="bodyPayload">Request Body (dùng cho POST/PUT/PATCH/DELETE)</label>
+        <textarea id="bodyPayload">{"keyword":"ガイド","page":1,"limit":20}</textarea>
+      </div>
+      <div class="row">
+        <button onclick="sendSingleRequest()">Gửi Request</button>
+        <button class="warn" onclick="runBurstTest()">Burst Test (15 req nhanh)</button>
+        <button class="ok" onclick="inspectProxyDom()">Kiểm tra DOM / Meta / Proxy Script</button>
+      </div>
+    </section>
 
-        const colors = ["#f4f4f9", "#e8f4f8", "#fff7e6", "#eef8ee"];
-        let colorIndex = 0;
+    <section class="card">
+      <h2>2. Bộ Test Data Presets (MT-44)</h2>
+      <div class="presets" id="presetButtons"></div>
+      <div id="presetDesc" class="sub" style="margin-top:8px;"></div>
+    </section>
 
-        toggleBgBtn.addEventListener("click", () => {
-            colorIndex = (colorIndex + 1) % colors.length;
-            document.body.style.backgroundColor = colors[colorIndex];
-            statusText.textContent = "背景色を変更しました: " + colors[colorIndex];
-        });
+    <section class="card">
+      <h2>3. Kết quả SPA/AJAX Mock &amp; Danh sách hiển thị</h2>
+      <div class="sample-links" style="margin-bottom:10px;">
+        <a href="https://example.com/sample-http" onclick="return false;">Link http:// mẫu</a>
+        <a href="//example.com/sample-protocol-relative" onclick="return false;">Link // mẫu</a>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:70px;">ID</th>
+            <th>Tiêu đề / Kết quả</th>
+            <th style="width:110px;">Lang / Tag</th>
+            <th style="width:120px;">Page</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody">
+          <tr><td colspan="4" class="sub">Chưa có dữ liệu. Nhấn "Gửi Request" hoặc "Chạy tất cả TD-44-01..09".</td></tr>
+        </tbody>
+      </table>
+    </section>
 
-        function updateImageStatus() {
-            if (img.complete && img.naturalWidth > 0) {
-                statusText.textContent = "✅ 画像の読み込みに成功しました（" + img.naturalWidth + "×" + img.naturalHeight + "px）。";
-            } else {
-                statusText.textContent = "⚠️ 画像を読み込めませんでした: " + img.getAttribute("src");
-            }
-        }
+    <section class="card">
+      <h2>4. Nhật ký Request / Response &amp; CORS</h2>
+      <pre id="logOutput">Sẵn sàng kiểm thử...</pre>
+    </section>
+  </main>
 
-        img.addEventListener("load", updateImageStatus);
-        img.addEventListener("error", updateImageStatus);
-        checkImgBtn.addEventListener("click", updateImageStatus);
-    </script>
+  <script>
+    const PRESETS = [
+      { id: 'TD-44-01', label: '01 Search', method: 'GET', query: 'q=ガイド', body: '', desc: 'Happy Path: Tìm kiếm từ khóa phổ biến' },
+      { id: 'TD-44-02', label: '02 Multi Filter', method: 'GET', query: 'category=blog&lang=ja&sort=latest', body: '', desc: 'Happy Path: Kết hợp nhiều bộ lọc' },
+      { id: 'TD-44-03', label: '03 Load More', method: 'GET', query: 'page=2&limit=20', body: '', desc: 'Happy Path: Phân trang / tải thêm dữ liệu' },
+      { id: 'TD-44-04', label: '04 Empty', method: 'GET', query: 'q=zzzz_no_match_99999', body: '', desc: 'Edge: Tìm kiếm không có kết quả' },
+      { id: 'TD-44-05', label: '05 Multibyte', method: 'GET', query: 'q=東京&tag=a+b/c?x=1&emoji=✨', body: '', desc: 'Boundary: Ký tự Nhật, ký tự đặc biệt & emoji' },
+      { id: 'TD-44-06', label: '06 Over Page', method: 'GET', query: 'page=999999', body: '', desc: 'Boundary: Trang vượt giới hạn' },
+      { id: 'TD-44-07', label: '07 Invalid', method: 'GET', query: 'page=-1&limit=abc&q=', body: '', desc: 'Negative: Tham số sai kiểu / rỗng' },
+      { id: 'TD-44-08', label: '08 Preflight', method: 'OPTIONS', query: 'check=cors', body: '', desc: 'Security/CORS: Preflight OPTIONS' },
+      { id: 'TD-44-09', label: '09 POST JSON', method: 'POST', query: '', body: '{"keyword":"翻訳","filter":"active"}', desc: 'CRUD/AJAX: Gửi POST JSON qua Proxy' }
+    ];
 
-</body>
-</html>
+    const MOCK_ITEMS = [
+      { id: 1, title: '翻訳ガイド / Translation Guide', lang: 'ja', page: 1 },
+      { id: 2, title: '東京イベント一覧', lang: 'ja', page: 1 },
+      { id: 3, title: 'Proxy Cache TTL 3600s Check', lang: 'en', page: 2 },
+      { id: 4, title: 'SPA AJAX Filter Example ✨', lang: 'vi', page: 2 }
+    ];
+
+    const logs = [];
+    let activePresetId = null;
+
+    function initPresets() {
+      const wrap = document.getElementById('presetButtons');
+      PRESETS.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'preset-btn';
+        btn.textContent = `${p.id} · ${p.label}`;
+        btn.onclick = () => applyPreset(p);
+        btn.dataset.id = p.id;
+        wrap.appendChild(btn);
+      });
+    }
+
+    function applyPreset(p) {
+      activePresetId = p.id;
+      document.querySelectorAll('.preset-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.id === p.id);
+      });
+      document.getElementById('method').value = p.method;
+      document.getElementById('queryParams').value = p.query;
+      if (p.body) document.getElementById('bodyPayload').value = p.body;
+      document.getElementById('presetDesc').textContent = `${p.id} — ${p.desc}`;
+    }
+
+    function buildUrl() {
+      const rawBase = document.getElementById('baseUrl').value.trim() || window.location.origin;
+      const base = rawBase.replace(/\/+$/, '');
+      const path = document.getElementById('endpointPath').value.trim() || '/api/search';
+      const normalizedPath = path.startsWith('/') ? path : '/' + path;
+      const qs = document.getElementById('queryParams').value.trim().replace(/^\?/, '');
+      return qs ? `${base}${normalizedPath}?${qs}` : `${base}${normalizedPath}`;
+    }
+
+    function buildMockResponse(urlObj, method, bodyText) {
+      const q = (urlObj.searchParams.get('q') || '').toLowerCase();
+      const page = Number(urlObj.searchParams.get('page') || 1);
+      if (method === 'OPTIONS') {
+        return { status: 204, source: 'local-mock-fallback', data: { preflight: 'ok' } };
+      }
+      if (page < 0) {
+        return
